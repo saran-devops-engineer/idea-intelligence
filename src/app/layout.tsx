@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AppShell } from "@/components/layout/app-shell";
 import { BottomNav } from "@/components/layout/bottom-nav";
-import { AppProviders } from "@/providers/app-provider";
+import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
+import { ErrorBoundary } from "@/components/system/error-boundary";
+import { ThemeProvider } from "@/providers/theme-provider";
+import { configService } from "@/infrastructure/config/env-config";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,15 +19,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const publicConfig = configService.getPublicConfig();
+
 export const metadata: Metadata = {
-  title: "Idea Intelligence",
-  description: "Transform spontaneous voice recordings into structured, searchable ideas.",
-  applicationName: "Idea Intelligence",
+  title: publicConfig.appName,
+  description: "AI Thinking Companion — turn voice into structured knowledge.",
+  applicationName: publicConfig.appName,
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Idea Intelligence",
+    title: publicConfig.appName,
   },
   icons: {
     icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }],
@@ -44,13 +50,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full antialiased">
-        <AppProviders>
-          <div className="mx-auto min-h-dvh w-full max-w-lg px-4 pb-28 pt-6">{children}</div>
-          <BottomNav />
-          <ServiceWorkerRegister />
-        </AppProviders>
+        <ThemeProvider>
+          <ErrorBoundary>
+            <AppShell>{children}</AppShell>
+            <BottomNav />
+            <InstallPrompt />
+            <ServiceWorkerRegister />
+          </ErrorBoundary>
+        </ThemeProvider>
       </body>
     </html>
   );

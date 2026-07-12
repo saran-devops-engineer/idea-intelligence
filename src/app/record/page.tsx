@@ -1,10 +1,13 @@
-import { RecordingStudio } from "@/features/recording/recording-studio";
+import { EmptyState } from "@/components/ui/feedback";
 
-export default function RecordPage() {
+export default function RecordPlaceholderPage() {
   return (
-    <div>
-      <h1 className="sr-only">Record idea</h1>
-      <RecordingStudio />
-    </div>
+    <main className="space-y-4">
+      <h1 className="text-2xl font-semibold tracking-tight">Record</h1>
+      <EmptyState
+        title="Coming in Phase 4"
+        description="Voice recording controls will live here. The route exists for navigation structure."
+      />
+    </main>
   );
 }

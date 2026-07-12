@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 export default function Error({
   error,
   reset,
@@ -11,13 +13,9 @@ export default function Error({
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
       <h2 className="text-lg font-semibold">Something broke</h2>
       <p className="max-w-sm text-sm text-zinc-500">{error.message}</p>
-      <button
-        type="button"
-        className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-medium text-white"
-        onClick={reset}
-      >
+      <Button type="button" onClick={reset}>
         Retry
-      </button>
+      </Button>
     </div>
   );
 }

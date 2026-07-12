@@ -1,116 +1,46 @@
-/** Domain entity: a captured idea in any lifecycle state. */
+import type { IdeaId, IdeaStatus, CategoryId } from "@/domain/types/ids";
 
-export type IdeaStatus = "recording" | "transcribing" | "interviewing" | "generating" | "complete" | "draft";
-
-export type IdeaCategory =
-  | "product"
-  | "business"
-  | "technical"
-  | "personal"
-  | "research"
-  | "other";
-
-export interface IdeaScores {
-  novelty: number;
-  difficulty: number;
-  impact: number;
-  revenuePotential: number;
-  personalValue: number;
-  marketSize: number;
-  timeRequired: number;
-  overall: number;
-  explanations: Record<keyof Omit<IdeaScores, "explanations">, string>;
+/**
+ * Core idea aggregate root (metadata only in Phase 1).
+ * Document body, scores, and relations are filled in later phases.
+ */
+export interface Idea {
+  id: IdeaId;
+  status: IdeaStatus;
+  title: string;
+  summary: string;
+  categoryId: CategoryId | null;
+  isFavorite: boolean;
+  isPinned: boolean;
+  isArchived: boolean;
+  tagIds: string[];
+  createdAt: string;
+  updatedAt: string;
+  completedAt: string | null;
 }
 
-export interface IdeaDocument {
-  title: string;
-  oneLineSummary: string;
+export interface IdeaDocumentDraft {
   problemStatement: string;
   currentSolutions: string;
   whyCurrentSolutionsFail: string;
-  targetUsers: string;
-  useCases: string[];
+  targetAudience: string;
+  opportunity: string;
   proposedSolution: string;
-  uniqueValue: string;
+  benefits: string[];
+  uniqueValueProposition: string;
   mvp: string;
-  architecture: string;
-  technicalChallenges: string[];
-  risks: string[];
-  competitors: string[];
-  estimatedBuildTime: string;
-  estimatedDifficulty: string;
   futureRoadmap: string[];
+  technicalArchitecture: string;
+  challenges: string[];
+  risks: string[];
+  dependencies: string[];
   businessPotential: string;
+  estimatedBuildTime: string;
+  estimatedComplexity: string;
   keywords: string[];
-  tags: string[];
   actionItems: string[];
   nextStep: string;
   openQuestions: string[];
   confidenceScore: number;
-  scores: IdeaScores;
-}
-
-export interface InterviewMessage {
-  id: string;
-  role: "assistant" | "user" | "system";
-  content: string;
-  createdAt: string;
-}
-
-export interface RelatedIdeaRef {
-  ideaId: string;
-  title: string;
-  similarity: number;
-  reason: string;
-}
-
-export interface Idea {
-  id: string;
-  status: IdeaStatus;
-  category: IdeaCategory;
-  isFavorite: boolean;
-  transcript: string;
-  audioBlobKey?: string;
-  interview: InterviewMessage[];
-  document: Partial<IdeaDocument>;
-  embedding?: number[];
-  relatedIdeas: RelatedIdeaRef[];
-  createdAt: string;
-  updatedAt: string;
-  completedAt?: string;
-}
-
-export interface IdeaDraftSummary {
-  id: string;
-  title: string;
-  status: IdeaStatus;
-  updatedAt: string;
-  oneLineSummary?: string;
-}
-
-export function createEmptyDocument(): Partial<IdeaDocument> {
-  return {
-    title: "",
-    oneLineSummary: "",
-    problemStatement: "",
-    useCases: [],
-    technicalChallenges: [],
-    risks: [],
-    competitors: [],
-    futureRoadmap: [],
-    keywords: [],
-    tags: [],
-    actionItems: [],
-    openQuestions: [],
-    confidenceScore: 0,
-  };
-}
-
-export function getIdeaDisplayTitle(idea: Idea): string {
-  if (idea.document.title?.trim()) return idea.document.title;
-  if (idea.transcript.trim()) {
-    const snippet = idea.transcript.trim().slice(0, 48);
-    return snippet.length < idea.transcript.trim().length ? `${snippet}…` : snippet;
-  }
-  return "Untitled idea";
+  aiQualityScore: number;
 }

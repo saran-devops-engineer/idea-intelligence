@@ -1,7 +1,7 @@
 {
   "name": "Idea Intelligence",
   "short_name": "Ideas",
-  "description": "Transform spontaneous voice recordings into structured, searchable ideas.",
+  "description": "AI Thinking Companion — transform voice into structured knowledge.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f7f8",
@@ -20,6 +20,5 @@
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
-  ],
-  "categories": ["productivity", "utilities"]
+  ]
 }
