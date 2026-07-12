@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "exportedAt": "2026-07-12T00:00:00.000Z",
+  "ideas": [
+    {
+      "id": "sample-task-overlay",
+      "status": "complete",
+      "category": "product",
+      "isFavorite": true,
+      "transcript": "What if reminders floated as a translucent overlay on top of whatever app I'm using?",
+      "interview": [],
+      "document": {
+        "title": "Contextual Task Overlay",
+        "oneLineSummary": "Surface reminders as a translucent overlay while you work in other apps.",
+        "problemStatement": "Task apps hide reminders in a separate destination.",
+        "currentSolutions": "Notification banners and widgets",
+        "whyCurrentSolutionsFail": "Easy to dismiss; out of sight",
+        "targetUsers": "Knowledge workers",
+        "useCases": ["Deadline nudges during writing"],
+        "proposedSolution": "Always-available overlay for the next reminder",
+        "uniqueValue": "Reminders in context",
+        "mvp": "Desktop overlay with snooze/complete",
+        "architecture": "Tauri + local store",
+        "technicalChallenges": ["OS permissions"],
+        "risks": ["Interruptive"],
+        "competitors": ["Apple Reminders"],
+        "estimatedBuildTime": "3 weeks",
+        "estimatedDifficulty": "Medium",
+        "futureRoadmap": ["Smart scheduling"],
+        "businessPotential": "Niche productivity",
+        "keywords": ["reminder", "overlay", "tasks"],
+        "tags": ["product", "productivity"],
+        "actionItems": ["Prototype overlay UX"],
+        "nextStep": "Build click-through prototype",
+        "openQuestions": ["Desktop-only first?"],
+        "confidenceScore": 78,
+        "scores": {
+          "novelty": 7,
+          "difficulty": 6,
+          "impact": 8,
+          "revenuePotential": 5,
+          "personalValue": 9,
+          "marketSize": 6,
+          "timeRequired": 5,
+          "overall": 7.2,
+          "explanations": {
+            "novelty": "Overlay-first reminders are uncommon.",
+            "difficulty": "OS-level UI adds complexity.",
+            "impact": "High for context-switchers.",
+            "revenuePotential": "Niche premium possible.",
+            "personalValue": "Strong personal pain fit.",
+            "marketSize": "Productivity niche.",
+            "timeRequired": "MVP is scoped.",
+            "overall": "Strong personal/product fit."
+          }
+        }
+      },
+      "relatedIdeas": [],
+      "createdAt": "2026-07-01T10:05:00.000Z",
+      "updatedAt": "2026-07-01T10:05:00.000Z",
+      "completedAt": "2026-07-01T10:05:00.000Z"
+    }
+  ]
+}
