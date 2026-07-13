@@ -1,25 +1,11 @@
-export interface ChatMessage {
-  role: "system" | "user" | "assistant";
-  content: string;
-}
-
-export interface ChatOptions {
-  temperature?: number;
-  json?: boolean;
-}
-
-/** Port — implementations live in infrastructure. No business logic here. */
-export interface LlmProvider {
-  readonly id: string;
-  chat(messages: ChatMessage[], options?: ChatOptions): Promise<string>;
-  embed?(texts: string[]): Promise<number[][]>;
-}
-
-export interface TranscribeOptions {
-  language?: string;
-}
-
-export interface SpeechProvider {
-  readonly id: string;
-  transcribe(audio: Blob, options?: TranscribeOptions): Promise<string>;
-}
+export type {
+  ChatMessage,
+  ChatOptions,
+  LlmChatResult,
+  LlmProvider,
+} from "@/domain/ports/ai-providers-llm";
+export type {
+  SpeechProvider,
+  TranscribeOptions,
+  TranscribeResult,
+} from "@/domain/ports/speech-provider";

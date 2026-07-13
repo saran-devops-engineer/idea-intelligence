@@ -28,7 +28,14 @@ Authoritative docs (Master Prompt set):
 
 ### Next step
 
-Begin **Phase 1 — Project Foundation** per `18-Development-Roadmap.md`.
+**Phase 4 is complete.** Await approval before **Phase 5 — Speech-to-Text**.
+
+| #   | Document                                                             |
+| --- | -------------------------------------------------------------------- |
+| 26  | [Phase 4 Completion](./26-Phase-4-Completion.md)                     |
+| 25  | [Voice Recording Architecture](./25-Voice-Recording-Architecture.md) |
+| 23  | [Phase 2 Completion](./23-Phase-2-Completion.md)                     |
+| 22  | [Design System](./22-Design-System.md)                               |
 
 Before coding each phase: explain approach → risks → implement → verify → test → refactor → gate → continue.
 

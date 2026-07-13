@@ -16,4 +16,4 @@ export type ThemeMode = "system" | "light" | "dark";
 
 export type LlmProviderId = "openai" | "anthropic" | "gemini" | "ollama" | "mock";
 
-export type SpeechProviderId = "browser" | "openai-whisper" | "local-whisper" | "mock";
+export type SpeechProviderId = "browser" | "openai-whisper" | "local-whisper" | "gemini" | "mock";

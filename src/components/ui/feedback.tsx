@@ -1,5 +1,27 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+
+export function Spinner({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "h-5 w-5 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--primary)]",
+        className,
+      )}
+      role="status"
+      aria-label="Loading"
+    />
+  );
+}
+
+export function LoadingIndicator({ label = "Loading" }: { label?: string }) {
+  return (
+    <div className="flex items-center justify-center gap-2 py-8" role="status">
+      <Spinner />
+      <span className="text-sm text-[var(--muted)]">{label}</span>
+    </div>
+  );
+}
 
 export function EmptyState({
   title,
@@ -15,38 +37,34 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-zinc-200 px-6 py-12 text-center dark:border-zinc-800",
+        "flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-[var(--border)] px-6 py-12 text-center",
         className,
       )}
     >
       <h2 className="text-base font-semibold tracking-tight">{title}</h2>
-      <p className="max-w-sm text-sm text-zinc-500 dark:text-zinc-400">{description}</p>
+      <p className="max-w-sm text-sm text-[var(--muted)]">{description}</p>
       {action}
     </div>
   );
 }
 
-export function Spinner({ className }: { className?: string }) {
+export function ErrorState({
+  title = "Something went wrong",
+  description,
+  action,
+}: {
+  title?: string;
+  description: string;
+  action?: ReactNode;
+}) {
   return (
     <div
-      className={cn(
-        "h-5 w-5 animate-spin rounded-full border-2 border-zinc-300 border-t-blue-600",
-        className,
-      )}
-      role="status"
-      aria-label="Loading"
-    />
-  );
-}
-
-export function Surface({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "rounded-3xl border border-zinc-200/80 bg-white/80 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/70",
-        className,
-      )}
-      {...props}
-    />
+      className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-[color-mix(in_srgb,var(--error)_25%,transparent)] bg-[color-mix(in_srgb,var(--error)_6%,transparent)] px-6 py-10 text-center"
+      role="alert"
+    >
+      <h2 className="text-base font-semibold text-[var(--error)]">{title}</h2>
+      <p className="max-w-sm text-sm text-[var(--muted)]">{description}</p>
+      {action}
+    </div>
   );
 }

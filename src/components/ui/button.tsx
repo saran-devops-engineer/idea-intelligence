@@ -2,16 +2,16 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 disabled:pointer-events-none disabled:opacity-50",
+export const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
-        default: "bg-blue-600 text-white hover:bg-blue-500",
-        secondary:
-          "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700",
-        ghost: "hover:bg-zinc-100 dark:hover:bg-zinc-800",
-        outline: "border border-zinc-200 bg-transparent hover:bg-zinc-50 dark:border-zinc-700",
+        default: "bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90",
+        secondary: "bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90",
+        ghost: "hover:bg-[var(--secondary)]",
+        outline: "border border-[var(--border)] bg-transparent hover:bg-[var(--secondary)]",
+        destructive: "bg-[var(--error)] text-white hover:opacity-90",
       },
       size: {
         default: "h-11 px-5",

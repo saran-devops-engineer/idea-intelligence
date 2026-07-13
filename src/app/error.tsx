@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { ErrorState } from "@/components/ui/feedback";
 
 export default function Error({
   error,
@@ -10,12 +11,16 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
-      <h2 className="text-lg font-semibold">Something broke</h2>
-      <p className="max-w-sm text-sm text-zinc-500">{error.message}</p>
-      <Button type="button" onClick={reset}>
-        Retry
-      </Button>
+    <div className="flex min-h-[50vh] items-center justify-center px-4">
+      <ErrorState
+        title="Something broke"
+        description={error.message}
+        action={
+          <Button type="button" onClick={reset}>
+            Retry
+          </Button>
+        }
+      />
     </div>
   );
 }

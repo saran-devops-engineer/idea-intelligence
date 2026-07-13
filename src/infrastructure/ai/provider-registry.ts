@@ -2,22 +2,27 @@ import { AppError } from "@/domain/errors/app-error";
 import type {
   ChatMessage,
   ChatOptions,
+  LlmChatResult,
   LlmProvider,
   SpeechProvider,
   TranscribeOptions,
+  TranscribeResult,
 } from "@/domain/ports/ai-providers";
+import { MockLlmProvider } from "@/infrastructure/ai/providers/mock-llm-provider";
+import { MockSpeechProvider } from "@/infrastructure/speech/mock-speech-provider";
+import { BrowserSpeechProvider } from "@/infrastructure/speech/browser-speech-provider";
+import { StubSpeechProvider } from "@/infrastructure/speech/stub-speech-provider";
 
-/**
- * Skeleton providers — throw until Phase 5/6 wire real adapters.
- * Keeps ports compilable and dependency-injectable now.
- */
 export class UnimplementedLlmProvider implements LlmProvider {
-  constructor(readonly id: string) {}
+  constructor(
+    readonly id: string,
+    readonly defaultModel = "unconfigured",
+  ) {}
 
-  chat(..._args: [ChatMessage[], ChatOptions?]): Promise<string> {
+  chat(..._args: [ChatMessage[], ChatOptions?]): Promise<LlmChatResult> {
     void _args;
     return Promise.reject(
-      new AppError("ai", `LLM provider "${this.id}" is not implemented yet (Phase 6+).`),
+      new AppError("provider_unavailable", `LLM provider "${this.id}" is not configured.`),
     );
   }
 }
@@ -25,25 +30,40 @@ export class UnimplementedLlmProvider implements LlmProvider {
 export class UnimplementedSpeechProvider implements SpeechProvider {
   constructor(readonly id: string) {}
 
-  transcribe(..._args: [Blob, TranscribeOptions?]): Promise<string> {
+  transcribe(..._args: [Blob, TranscribeOptions?]): Promise<TranscribeResult> {
     void _args;
     return Promise.reject(
-      new AppError("ai", `Speech provider "${this.id}" is not implemented yet (Phase 5+).`),
+      new AppError("provider_unavailable", `Speech provider "${this.id}" is not configured.`),
     );
   }
+}
+
+interface ProviderRegistryOptions {
+  includeClientOnly?: boolean;
 }
 
 export class ProviderRegistry {
   private readonly llms = new Map<string, LlmProvider>();
   private readonly speech = new Map<string, SpeechProvider>();
 
-  constructor() {
-    for (const id of ["openai", "anthropic", "gemini", "ollama", "mock"] as const) {
+  constructor(options: ProviderRegistryOptions = {}) {
+    const includeClientOnly = options.includeClientOnly ?? true;
+
+    for (const id of ["openai", "anthropic", "gemini", "ollama"] as const) {
       this.llms.set(id, new UnimplementedLlmProvider(id));
     }
-    for (const id of ["browser", "openai-whisper", "local-whisper", "mock"] as const) {
-      this.speech.set(id, new UnimplementedSpeechProvider(id));
+    this.llms.set("mock", new MockLlmProvider());
+
+    this.speech.set("mock", new MockSpeechProvider());
+    if (includeClientOnly) {
+      this.speech.set("browser", new BrowserSpeechProvider());
+    } else {
+      this.speech.set("browser", new UnimplementedSpeechProvider("browser"));
     }
+
+    this.speech.set("openai-whisper", new UnimplementedSpeechProvider("openai-whisper"));
+    this.speech.set("local-whisper", new StubSpeechProvider("local-whisper"));
+    this.speech.set("gemini", new StubSpeechProvider("gemini"));
   }
 
   registerLlm(provider: LlmProvider): void {

@@ -17,30 +17,9 @@ export interface Idea {
   createdAt: string;
   updatedAt: string;
   completedAt: string | null;
+  /** Last time the idea detail was opened — used for recency ranking. */
+  lastViewedAt: string | null;
 }
 
-export interface IdeaDocumentDraft {
-  problemStatement: string;
-  currentSolutions: string;
-  whyCurrentSolutionsFail: string;
-  targetAudience: string;
-  opportunity: string;
-  proposedSolution: string;
-  benefits: string[];
-  uniqueValueProposition: string;
-  mvp: string;
-  futureRoadmap: string[];
-  technicalArchitecture: string;
-  challenges: string[];
-  risks: string[];
-  dependencies: string[];
-  businessPotential: string;
-  estimatedBuildTime: string;
-  estimatedComplexity: string;
-  keywords: string[];
-  actionItems: string[];
-  nextStep: string;
-  openQuestions: string[];
-  confidenceScore: number;
-  aiQualityScore: number;
-}
+/** @deprecated Import from knowledge-document.ts */
+export type { KnowledgeDocument as IdeaDocumentDraft } from "@/domain/entities/knowledge-document";

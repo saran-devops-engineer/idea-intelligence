@@ -2,7 +2,17 @@
 
 **Rule:** Prompts are versioned product code. Keep synced with Zod schemas.
 
-`PROMPT_VERSION = 2`
+`PROMPT_VERSION = 2` (see `src/domain/schemas/interview.ts`)
+
+**Code location:** `src/infrastructure/ai/prompts/`
+
+| Module           | File                          | Status           |
+| ---------------- | ----------------------------- | ---------------- |
+| Interview system | `interview-prompts.ts`        | Active (Phase 6) |
+| JSON repair      | `interview-prompts.ts`        | Active           |
+| Prompt manager   | `prompt-manager.ts`           | Active           |
+| Idea discovery   | `index.ts` (`FUTURE_PROMPTS`) | Phase 7+         |
+| Generation       | docs below                    | Phase 7+         |
 
 ---
 

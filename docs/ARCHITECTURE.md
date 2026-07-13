@@ -1,59 +1,41 @@
 # Architecture
 
-## Overview
+## Overview (Phase 2)
 
-Idea Intelligence follows Clean Architecture with replaceable providers.
+Idea Intelligence follows Clean Architecture with replaceable providers. Phase 2 adds the **presentation layer**: design system, app shell, and placeholder screens. Domain and infrastructure from Phase 1 are unchanged.
 
 ```
-UI (App Router + Features)
+UI (App Router + Shell Screens + Design System)
         ↓
-Application (use-cases / services)
+Application (use-cases / services) — Phase 3+
         ↓
 Domain (entities, schemas, repository ports, provider ports)
         ↓
-Infrastructure (Dexie, OpenAI, mock providers, Fuse)
+Infrastructure (Dexie, OpenAI, mock providers)
 ```
 
-## Folder map
+## Folder map (current)
 
 ```
 src/
-  app/                     Next.js routes + API
-  domain/
-    entities/              Idea, Settings
-    repositories/          ports
-    providers/             LLM / Speech ports
-    schemas/               Zod contracts
-  application/services/    Interview, generate, search, factory
-  infrastructure/
-    db/                    Dexie database
-    repositories/          Dexie implementations
-    ai/                    OpenAI + mock + registry + prompts
-  features/                Page-level compositions
-  components/              Shared UI + layout
-  hooks/                   Client data hooks
-  providers/               React app context
-  data/                    Sample ideas
-  lib/                     Pure helpers
+  app/                     Next.js routes (/, record, search, library, settings)
+  components/
+    ui/                    Design system primitives
+    layout/                AppShell, AppHeader, BottomNav, TabNav
+    system/                ErrorBoundary, LoadingFallback
+    pwa/                   Install prompt, SW register
+  features/
+    shell/                 Phase 2 placeholder screens + mock-data
+  domain/                  Entities, ports (Phase 1)
+  infrastructure/          Dexie, DI, config (Phase 1)
+  providers/               ThemeProvider, ToastProvider
+  constants/               design-tokens, navigation
+  lib/                     Pure helpers (cn, etc.)
 ```
 
-## Data flow
+## Data flow (future phases)
 
-### Capture
-
-`RecordingStudio` → MediaRecorder → `/api/transcribe` → Dexie idea (`interviewing`)
-
-### Interview
-
-`InterviewChat` → `/api/interview` → append Q/A locally → repeat until `done`
-
-### Generate
-
-`/api/generate` → structured `IdeaDocument` + embedding → related ideas → status `complete`
-
-### Search
-
-Client-side Fuse over IndexedDB (+ optional embedding similarity via `/api/embeddings`)
+Capture, interview, generate, and search flows are documented for Phase 3+. UI shells in Phase 2 use static mock data only.
 
 ## Provider abstraction
 

@@ -1,5 +1,5 @@
 import type { AnalysisId, IdeaId } from "@/domain/types/ids";
-import type { IdeaDocumentDraft } from "@/domain/entities/idea";
+import type { KnowledgeDocument } from "@/domain/entities/knowledge-document";
 
 export interface IdeaScores {
   novelty: number;
@@ -27,7 +27,7 @@ export interface IdeaScores {
 export interface AIAnalysis {
   id: AnalysisId;
   ideaId: IdeaId;
-  document: IdeaDocumentDraft;
+  document: KnowledgeDocument;
   scores: IdeaScores;
   embedding: number[] | null;
   modelProvider: string;

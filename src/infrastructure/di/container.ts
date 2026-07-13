@@ -1,6 +1,7 @@
 import type { ConfigService } from "@/domain/ports/config";
 import type { Logger } from "@/domain/ports/logger";
 import type { StorageUnitOfWork } from "@/domain/ports/repositories";
+import { createApplicationServices, type ApplicationServices } from "@/application/services";
 import { configService } from "@/infrastructure/config/env-config";
 import { logger } from "@/infrastructure/logging/console-logger";
 import { createDexieUnitOfWork } from "@/infrastructure/repositories/dexie-repositories";
@@ -11,6 +12,10 @@ export interface AppContainer {
   logger: Logger;
   storage: StorageUnitOfWork;
   providers: ProviderRegistry;
+}
+
+export interface AppContainerWithServices extends AppContainer {
+  services: ApplicationServices;
 }
 
 let container: AppContainer | null = null;
@@ -30,6 +35,10 @@ export function getAppContainer(): AppContainer {
     container = createAppContainer();
   }
   return container;
+}
+
+export function getApplicationServices(): ApplicationServices {
+  return createApplicationServices(getAppContainer());
 }
 
 export function resetAppContainer(): void {

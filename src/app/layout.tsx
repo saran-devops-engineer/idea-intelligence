@@ -6,6 +6,7 @@ import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
 import { ErrorBoundary } from "@/components/system/error-boundary";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { ToastProvider } from "@/providers/toast-provider";
 import { configService } from "@/infrastructure/config/env-config";
 import "./globals.css";
 
@@ -57,12 +58,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="min-h-full antialiased">
         <ThemeProvider>
-          <ErrorBoundary>
-            <AppShell>{children}</AppShell>
-            <BottomNav />
-            <InstallPrompt />
-            <ServiceWorkerRegister />
-          </ErrorBoundary>
+          <ToastProvider>
+            <ErrorBoundary>
+              <AppShell>{children}</AppShell>
+              <BottomNav />
+              <InstallPrompt />
+              <ServiceWorkerRegister />
+            </ErrorBoundary>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

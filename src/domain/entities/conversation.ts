@@ -12,6 +12,8 @@ export interface ConversationMessage {
 /** AI interview thread bound to an idea. */
 export interface Conversation {
   id: ConversationId;
+  /** Session identifier — equals `id` for v1; reserved for multi-tab sync. */
+  sessionId: string;
   ideaId: IdeaId;
   messages: ConversationMessage[];
   progress: number;

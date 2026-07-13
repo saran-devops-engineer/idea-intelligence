@@ -15,10 +15,22 @@ Understand intent · detect gaps · interview · challenge assumptions · identi
 
 ```mermaid
 flowchart LR
-  Audio --> STT --> Transcript --> GapAnalysis --> InterviewLoop --> Generate --> Score --> Embed --> Relate --> Persist
+  Audio --> STT --> Transcript --> ContextBuilder --> InterviewLoop --> Generate --> Score --> Embed --> Relate --> Persist
 ```
 
+Phase 6 implements **ContextBuilder → InterviewLoop** via the **AI Orchestrator** (`src/application/ai/`). See [29-AI-Orchestrator-Architecture.md](./29-AI-Orchestrator-Architecture.md).
+
 ---
+
+## 2b. AI Orchestrator (Phase 6)
+
+All LLM access flows through `AiOrchestratorService`:
+
+- PromptManager · ContextBuilder · ConversationManager
+- ProviderRegistry · RetryFallbackManager · ResponseValidator
+- TokenCostTracker · SessionMemory
+
+UI and features **must not** call providers directly.
 
 ## 3. Interview Controller
 

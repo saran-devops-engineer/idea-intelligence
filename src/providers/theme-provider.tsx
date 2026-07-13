@@ -5,18 +5,18 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { DEFAULT_SETTINGS, type AppSettings } from "@/domain/entities/settings";
+import { DEFAULT_SETTINGS } from "@/domain/entities/settings";
 import type { ThemeMode } from "@/domain/types/ids";
-import { getAppContainer } from "@/infrastructure/di/container";
+import { THEME_STORAGE_KEY } from "@/constants/design-tokens";
+
+const THEME_CHANGE_EVENT = "ii-theme-change";
 
 interface ThemeContextValue {
   theme: ThemeMode;
-  settings: AppSettings;
-  setTheme: (theme: ThemeMode) => Promise<void>;
+  setTheme: (theme: ThemeMode) => void;
   ready: boolean;
 }
 
@@ -29,46 +29,48 @@ function applyTheme(theme: ThemeMode): void {
   root.classList.toggle("dark", dark);
 }
 
+function readStoredTheme(): ThemeMode {
+  const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+  if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  return DEFAULT_SETTINGS.theme;
+}
+
+function subscribe(onStoreChange: () => void): () => void {
+  const onSystemChange = () => onStoreChange();
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  mq.addEventListener("change", onSystemChange);
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+    mq.removeEventListener("change", onSystemChange);
+  };
+}
+
+function getServerSnapshot(): ThemeMode {
+  return DEFAULT_SETTINGS.theme;
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
-  const [ready, setReady] = useState(false);
+  const theme = useSyncExternalStore(subscribe, readStoredTheme, getServerSnapshot);
+  const ready = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      const stored = await getAppContainer().storage.settings.get();
-      if (cancelled) return;
-      setSettings(stored);
-      applyTheme(stored.theme);
-      setReady(true);
-    })();
-    return () => {
-      cancelled = true;
-    };
+    applyTheme(theme);
+  }, [theme]);
+
+  const setTheme = useCallback((next: ThemeMode) => {
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    applyTheme(next);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
-  useEffect(() => {
-    if (settings.theme !== "system") return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => applyTheme("system");
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [settings.theme]);
-
-  const setTheme = useCallback(
-    async (theme: ThemeMode) => {
-      const next = { ...settings, theme };
-      setSettings(next);
-      applyTheme(theme);
-      await getAppContainer().storage.settings.save(next);
-    },
-    [settings],
-  );
-
-  const value = useMemo(
-    () => ({ theme: settings.theme, settings, setTheme, ready }),
-    [settings, setTheme, ready],
-  );
+  const value: ThemeContextValue = { theme, setTheme, ready };
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
