@@ -1,6 +1,8 @@
 # Idea Intelligence — Master ADK Index
 
-**Status:** Documentation complete. Application implementation begins only after this index exists.
+**Status:** Phases 1–7 implemented. **Await approval before Phase 8 (Search).**
+
+**New machine / new Cursor chat?** Read [Agent Handoff Context](./33-Agent-Handoff-Context.md) first.
 
 Authoritative docs (Master Prompt set):
 
@@ -28,14 +30,21 @@ Authoritative docs (Master Prompt set):
 
 ### Next step
 
-**Phase 4 is complete.** Await approval before **Phase 5 — Speech-to-Text**.
+**Phase 7 is complete.** Await approval before **Phase 8 — Search**.
 
-| #   | Document                                                             |
-| --- | -------------------------------------------------------------------- |
-| 26  | [Phase 4 Completion](./26-Phase-4-Completion.md)                     |
-| 25  | [Voice Recording Architecture](./25-Voice-Recording-Architecture.md) |
-| 23  | [Phase 2 Completion](./23-Phase-2-Completion.md)                     |
-| 22  | [Design System](./22-Design-System.md)                               |
+| #   | Document                                                               |
+| --- | ---------------------------------------------------------------------- |
+| 33  | [Agent Handoff Context](./33-Agent-Handoff-Context.md)                 |
+| 32  | [Phase 7 Completion](./32-Phase-7-Completion.md)                       |
+| 31  | [Knowledge Engine Architecture](./31-Knowledge-Engine-Architecture.md) |
+| 30  | [Phase 6 Completion](./30-Phase-6-Completion.md)                       |
+| 29  | [AI Orchestrator Architecture](./29-AI-Orchestrator-Architecture.md)   |
+| 28  | [Phase 5 Completion](./28-Phase-5-Completion.md)                       |
+| 27  | [Speech Architecture](./27-Speech-Architecture.md)                     |
+| 26  | [Phase 4 Completion](./26-Phase-4-Completion.md)                       |
+| 25  | [Voice Recording Architecture](./25-Voice-Recording-Architecture.md)   |
+| 23  | [Phase 2 Completion](./23-Phase-2-Completion.md)                       |
+| 22  | [Design System](./22-Design-System.md)                                 |
 
 Before coding each phase: explain approach → risks → implement → verify → test → refactor → gate → continue.
 
